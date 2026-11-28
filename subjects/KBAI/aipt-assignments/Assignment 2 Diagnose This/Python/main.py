@@ -1,4 +1,5 @@
 from os.path import join
+from sys import argv
 
 from circuitplotter import plot_circuit
 from conflictsets import ConflictSetRetriever
@@ -6,7 +7,8 @@ from guesscomponentsgame import choose_components, score_function
 from hittingsets import run_hitting_set_algorithm
 
 if __name__ == "__main__":
-    document = "circuit1.txt"
+    idx = argv[1] if len(argv) == 2 else input("Circuit number: ")
+    document = f"circuit{idx}.txt"
 
     game = False
 

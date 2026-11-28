@@ -36,20 +36,27 @@ class Node:
         return addition | self.parent.parents_sets()
 
 
-def pick_conflict(conflict_sets: set[frozenset]) -> frozenset:
+def pick_conflict(conflict_sets: set[frozenset], **heuristics) -> frozenset:
+    def score_conflict(conflict: frozenset) -> list:
+        score = []
 
-    # MRV
-    # Degree
+        # MRV, smallest conflict sets first
+        if heuristics.get("mrv", False):
+            score.append(len(conflict))
 
-    return list(conflict_sets)[0]
+        # Degree, conflict sets with most overlapping components first
+        if heuristics.get("degree", False):
+            overlap = sum(
+                map(
+                    lambda other: conflict != other and bool(other.intersection(conflict)),
+                    conflict_sets,
+                )
+            )
+            score.append(-overlap)
 
+        return score
 
-def score_conflict_candidates(node: Node, value: Any) -> tuple:
-    score = []
-
-    # LCV
-
-    return tuple(score)
+    return min(conflict_sets, key=score_conflict)
 
 
 def label(node: Node) -> str:
@@ -70,38 +77,46 @@ def print_tree(node: Node, prefix: str = "", edge=None, last: bool = True):
         print_tree(child, child_prefix, item, i == len(items) - 1)
 
 
-hit_tests, elem_ops = 0, 0
+hit_tests, n_evals = 0, 0
+MAX_EVALS = 250_000
 
 
-def get_evaluations():
-    global hit_tests, elem_ops
-    return hit_tests, elem_ops
+def get_eval_count():
+    global hit_tests, n_evals
+    return hit_tests, n_evals
+
+
+class EvalLimit(Exception):
+    pass
 
 
 def unhit_sets(hs: set, conflict_sets) -> list[frozenset]:
-    global hit_tests, elem_ops
+    global hit_tests, n_evals
 
     out = []
     for cs in conflict_sets:
         # O(nR), n = |conflict_sets|, R = min size of smallest conflict set
         # https://theory.stanford.edu/~virgi/cs267/lecture5.pdf
 
+        if n_evals >= MAX_EVALS:
+            raise EvalLimit
+
         hit_tests += 1
-        elem_ops += min(len(hs), len(cs))
+        n_evals += min(len(hs), len(cs))
 
         if hs.isdisjoint(cs):
             out.append(cs)
     return out
 
 
+from itertools import accumulate
+
+
 def find_min_hs(hitting_sets: list[set]) -> list[list]:
-    minimal = []
+    def step(found: list[set], hs: set) -> list[set]:
+        return found if any(min_hs.issubset(hs) for min_hs in found) else [*found, hs]
 
-    for hs in sorted(hitting_sets, key=len):
-        if not any(min_hs.issubset(hs) for min_hs in minimal):
-            minimal.append(hs)
-
-    return [list(hs) for hs in minimal]
+    return [list(hs) for hs in reduce(step, sorted(hitting_sets, key=len), [])]
 
 
 def run_hitting_set_algorithm(conflict_sets, **heuristics):
@@ -112,8 +127,10 @@ def run_hitting_set_algorithm(conflict_sets, **heuristics):
     :return: the hitting sets and minimal hitting sets as list of lists
     """
 
-    global hit_tests, elem_ops
-    hit_tests, elem_ops = 0, 0
+    # Drop any CS that is a superset of any other CS
+
+    global hit_tests, n_evals
+    hit_tests, n_evals = 0, 0
 
     # Empty conflict set, so no intersection possible.
     if any(len(cs) == 0 for cs in conflict_sets):
@@ -128,7 +145,7 @@ def run_hitting_set_algorithm(conflict_sets, **heuristics):
     while queue:
         node = queue.popleft()
 
-        if heuristics.get("prune", False) and any(node.hs.issuperset(hs) for hs in hitting_sets):
+        if heuristics.get("prune", False) and any(hs.issubset(node.hs) for hs in hitting_sets):
             node.conflict = "pruned"
             continue
 
@@ -139,9 +156,9 @@ def run_hitting_set_algorithm(conflict_sets, **heuristics):
             hitting_sets.append(node.hs)
             continue
 
-        node.conflict = pick_conflict(unhit)
+        node.conflict = pick_conflict(unhit, **heuristics)
 
-        for item in sorted(node.conflict, key=partial(score_conflict_candidates, node)):
+        for item in node.conflict:
             child = Node(node.hs | {item}, node)
             node.children[item] = child
             queue.append(child)
@@ -159,11 +176,10 @@ def run_hitting_set_algorithm(conflict_sets, **heuristics):
     return hitting_sets, min_hitting_sets
 
 
-a, b = run_hitting_set_algorithm([[1, 2, 3], [3, 4, 5], [8, 5]], prune=True)
-# print("END\n")
-# print(a)
-# print(b)
-print(get_evaluations())
-
-a, b = run_hitting_set_algorithm([[1, 2, 3], [3, 4, 5], [8, 5, 6, 99, 55]], prune=False)
-print(get_evaluations())
+if __name__ == "__main__":
+    a, b = run_hitting_set_algorithm(
+        [[1, 2, 3], [3, 4, 5], [8, 5]], prune=True, mrv=True, degree=True
+    )
+    print(a)
+    print(b)
+    print(get_eval_count())
