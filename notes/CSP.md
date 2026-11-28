@@ -31,4 +31,14 @@ Find spatial intuitions for this
 
 - Whiten wrt $\Sigma_1 + \Sigma_2$
 - rotation of eigvecs form new CSP axes
-  ![[Pasted image 20261110203649.png]]
+      ![[Pasted image 20261110203649.png]]
+
+## Filter bank
+
+Instead of manually picking freq-band for each filter, use pre-set bands, rank filters accoring to mutual information with class labels, remove redundant filters, then pick k best.
+
+## SPoC
+
+Similar, but for regression
+
+$$J(w) = \frac{w^T \Sigma_z w}{w^T \Sigma_{avg} w}$$

@@ -36,6 +36,7 @@ dependencies = [
     "pyyaml==6.0.2",
     "requests==2.32.3",
     "rotary-embedding-torch==0.8.9",
+    "schemdraw>=0.23",
     "scikit-learn==1.6.1",
     "scipy==1.14.1",
     "seaborn==0.13.2",
@@ -46,6 +47,7 @@ dependencies = [
     "tqdm==4.66.5",
     "urllib3==1.26.19",
     "wfdb==4.3.0",
+    "z3-solver>=5.4.1.0",
 ]
 
 [tool.uv.sources]

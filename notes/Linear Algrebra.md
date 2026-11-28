@@ -1,8 +1,8 @@
-| Operations             |                           |
-| ---------------------- | ------------------------- |
-| Exchange rows          | $E_i \leftrightarrow E_j$ |
-| Multiply by $c \neq 0$ | $E_i \coloneq cE_i$       |
-| Add $c \neq 0$         | $E_i \coloneq E_i + cE_j$ |
+| Operations             |                           |                           |
+| ---------------------- | ------------------------- | ------------------------- |
+| Exchange rows          | $E_i \leftrightarrow E_j$ | $det(B) = -det(A)$        |
+| Multiply by $c \neq 0$ | $E_i \coloneq cE_i$       | $det(B) = c \cdot det(A)$ |
+| Add $c \neq 0$         | $E_i \coloneq E_i + cE_j$ | $det(B) = det(A)$         |
 
 Echelon form: every pivot (first non-zero element) in row has more leading zeroes than the last row
 System is inconsistent **iff** it contains a row with only zeroes before | and non-zero after (0x = 7)
@@ -33,19 +33,34 @@ $$H = c_1H_1 + ... + c_{n-k}H_{n-k}$$
    4. That's $H_i$
 3. That's $H$
 
-$$S=P+H \text{ , where }P = \text{a particular solution for the nonhomo (solution for pivot-only columns)}$$
+$$\text{Parametric representation: } S=P+H \text{ , where }P = \text{a particular solution for the nonhomo (solution for pivot-only columns)}$$
 
 Vectors independent iff $\forall a_i = 0$ is only solution to $\sum a_i v_i = 0$
 
 - N variables -> n pivotsl
 
 So finding dependence = finding non-zero solution, $\text{dependent}(V) \Leftrightarrow \neg \exists_{v \in V}$ that can be expressed by other components in V
+Echelon form, n vars = n pivots -> independent
 
 Basis requirements: independent, and spanning (every vec in V can be expressed using these axes)
 
 Linear maps ($f(x) = cx$) preserves addition, multiplication, 0, and sign
 
-dist = $\frac{\delta b}{||w||}$
+Prove linearity:
 
-Max margin:
-$wx+b=-1, \space wx+b=0, \space wx+b=1$, maximize margins (-1 and 1), all same w
+- Preserve addition: f((a, b) + (x, y)) = f(a, b) + f(x, y)$
+- Preserve multiplication: f(a \cdot (x, y)) = f(ax, ay)$
+- f(0)=0, -f(x, y) = f(-x, -y)
+
+## Image and Kernel
+
+Homogenous solutions $\in$ kernel
+Non-homogenous solutions exist **iff** right side of | $\in$ image
+
+$dim(V) = dim(ker(V)) + dim(im(V))$, image = pivots columns, kernel = non-pivot columns
+
+$g \circ f = g(f(\dots)) = M_g \cdot M_f$
+
+Only invertible is n-pivots = dim(M)
+$M^{-1} = \frac{1}{ad-bc \text{ (determinant)}} \begin{bmatrix} d & -b \\ -c & a \end{bmatrix}$
+$(A|I) \rightarrow (I| A^{-1})$
