@@ -147,6 +147,15 @@ $$A=U \Sigma V^T, \space U = \text{eigenvectors of } AA^T \text{ (inner)}, \spac
 # Transforming bases
 
 $$T_{B \Rightarrow C} = C^{-1}B \text{ , where bases are columns: } B = [u_1, u_2, \dots, u_n], C = [w_1, w_2, \dots, w_n]$$
+$M^{-1} = \frac{1}{ad-bc \text{ (determinant)}} \begin{bmatrix} d & -b \\ -c & a \end{bmatrix}$
+Laplace expansion minors summing, alternating signs (+ first)
+Determinant for upper triangle matrix is sum of diagonals
 
 For vectors: $A^C = T_{B \Rightarrow C} \cdot A_B$
 For matrices: $A^C = T_{B \Rightarrow C} \cdot A_B \cdot T_{C \Rightarrow B}$
+
+## Finding eigenvalues
+
+$$Av = \lambda v \Rightarrow (A-\lambda I)v = 0$$
+$A-\lambda I$ must be invertible, hence determinant of 0
+$det(A-\lambda I)$ is the characteristic polynomial of $A$

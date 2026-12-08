@@ -4,6 +4,8 @@
 **/.venv/
 **/.ipynb_checkpoints/
 
+**/emb/
+
 **/.obsidian/
 **/.trash/
 

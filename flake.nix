@@ -84,6 +84,7 @@
         packages = [
           venv
           pkgs.uv
+          # (pkgs.python3.withPackages (ps: [ ps.notebook ]))
         ];
 
         env = {
@@ -97,6 +98,16 @@
             pkgs.zlib
           ];
         };
+
+        # shellHook = /* sh */ ''
+        #   JUPYTER_PID_FILE="$PWD/.jupyter.pid"
+        #   if [ ! -f "$JUPYTER_PID_FILE" ] || ! kill -0 "$(cat "$JUPYTER_PID_FILE")" 2>/dev/null; then
+        #     nohup jupyter notebook --no-browser --port 8888 >"$PWD/.jupyter.log" 2>&1 &
+        #     echo $! >"$JUPYTER_PID_FILE"
+        #     disown
+        #   fi
+        #   trap 'kill "$(cat "$JUPYTER_PID_FILE")" 2>/dev/null; rm -f "$JUPYTER_PID_FILE"' EXIT
+        # '';
       };
     };
 }

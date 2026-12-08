@@ -31,7 +31,7 @@ Find spatial intuitions for this
 
 - Whiten wrt $\Sigma_1 + \Sigma_2$
 - rotation of eigvecs form new CSP axes
-      ![[Pasted image 20261110203649.png]]
+    ![[Pasted image 20261110203649.png]]
 
 ## Filter bank
 
@@ -41,4 +41,9 @@ Instead of manually picking freq-band for each filter, use pre-set bands, rank f
 
 Similar, but for regression
 
-$$J(w) = \frac{w^T \Sigma_z w}{w^T \Sigma_{avg} w}$$
+$$J(w) = \frac{w^T \Sigma_z w}{w^T \Sigma_{avg} w} \text{ , where } \Sigma_z = \frac{1}{N_e} \sum_e^{N_e} (z(e) - \overline{z}) \Sigma_e$$
+$$\Sigma_z w = \lambda \Sigma_{avg} w$$
+
+Assumptions:
+
+- Linear mixing from sources to sensors
