@@ -171,7 +171,7 @@ def run_hitting_set_algorithm(conflict_sets, **heuristics):
     else:
         min_hitting_sets = find_min_hs([l.hs for l in root.get_leaves()])
 
-    print_tree(root)
+    # print_tree(root)
 
     return hitting_sets, min_hitting_sets
 
