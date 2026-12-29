@@ -28,7 +28,7 @@ $$H = c_1H_1 + ... + c_{n-k}H_{n-k}$$
 1. Convert system to echelon form
 2. For each non-pivot col:
    1. Keep it and all pivot cols
-   2. Find non-zero solution for this system
+   2. Find non-zero solution for this system (homo)
    3. Augment with 0's on removed columns
    4. That's $H_i$
 3. That's $H$
@@ -66,6 +66,19 @@ $dim(V) = dim(ker(V)) + dim(im(V))$, image = pivots columns, kernel = non-pivot 
 
 $g \circ f = g(f(\dots)) = M_g \cdot M_f$
 
-Only invertible is n-pivots = dim(M)
+Only invertible if n-pivots = dim(M)
 $M^{-1} = \frac{1}{ad-bc \text{ (determinant)}} \begin{bmatrix} d & -b \\ -c & a \end{bmatrix}$
 $(A|I) \rightarrow (I| A^{-1})$
+
+# Vectors
+
+$$||\vec{a-b}||^2 = ||\vec{a}||^2 + ||\vec{b}||^2 - 2ab \space cos(\gamma)$$
+$$ cos(\gamma) = \frac{vw^T}{||v|| \space ||w||} $$
+$$v_{||} = pw = \frac{\langle v,w  \rangle}{\langle w,w \rangle} w \text{ (v projected to w)}$$
+$v_\perp = v - v_{||}$
+
+## Gram-Schmidt ortho:
+
+1. $v^\prime_1 =$ any vector in $V$
+2. $v^\prime_{i+1} = v_{i+1} - \frac{\langle v_{i+1}, v^\prime_i \rangle}{\langle v^\prime_i, v^\prime_i \rangle}v^\prime_i - \dots - \frac{\langle v_{i+1}, v^\prime_1 \rangle}{\langle v^\prime_1, v^\prime_1 \rangle}v^\prime_1$
+   Projection onto ortho subspace is $\sum_i \frac{\langle v, w_i \rangle}{\langle w_i, w_i \rangle}v^\prime_i$
