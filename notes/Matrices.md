@@ -151,8 +151,10 @@ $M^{-1} = \frac{1}{ad-bc \text{ (determinant)}} \begin{bmatrix} d & -b \\ -c & a
 Laplace expansion minors summing, alternating signs (+ first)
 Determinant for upper triangle matrix is sum of diagonals
 
-For vectors: $A^C = T_{B \Rightarrow C} \cdot A_B$
-For matrices: $A^C = T_{B \Rightarrow C} \cdot A_B \cdot T_{C \Rightarrow B}$
+For vectors: $A_C = T_{B \Rightarrow C} \cdot A_B$
+For matrices: $A_C = T_{B \Rightarrow C} \cdot A_B \cdot T_{C \Rightarrow B}$
+
+Eigenbasis: $P = A_B = T_{V \Rightarrow B} \begin{bmatrix} \lambda_1 & 0 & \dots & 0 \\ 0 & \lambda_2 & & 0 \\ \vdots && \ddots & 0 \\ 0 & 0 & \dots & \lambda_n \end{bmatrix} T_{B \Rightarrow V} \text{ , where V = eigenbasis (column of eigvecs), and B = original space base}$
 
 ## Finding eigenvalues
 

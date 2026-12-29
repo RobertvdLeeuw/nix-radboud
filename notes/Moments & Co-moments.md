@@ -27,7 +27,7 @@ $$Cov(X, Y) = \frac{\sum_x^X \sum_y^Y (x-\overline{x})(y-\overline{y})}{n}$$
 Because we no longer square, we preserve the sign again.
 Positive means positive correlation, negative means negative correlation. Cannot distuingish between correlation strength and feature scaling.
 
-Covariance Matrix: $\begin{bmatrix} Var(x) & Cov(x, y) \\ Cov(y, x) & Var(y) \end{bmatrix} = \frac{(X - \overline{X})^T(X - \overline{X})}{n-1}$
+Covariance Matrix: $\begin{bmatrix} Var(x) & Cov(x, y) \\ Cov(y, x) & Var(y) \end{bmatrix} = \frac{(X - \overline{X})^T(X - \overline{X}) }{n-1}$
 
 ### Correlation
 
