@@ -30,3 +30,11 @@ Backward: $\hat{s}=W^T x(t)$, unmixing from sensors to sources
 
 - L1: $|w|$
 - L2: $w^Tw$
+
+# Methods where
+
+- ICA: Both
+- LDA: Both
+- CSP: ERD/ERS
+- SPoC: ERD/ERS
+- EEGNet: Both
