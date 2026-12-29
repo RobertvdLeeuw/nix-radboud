@@ -158,4 +158,4 @@ For matrices: $A^C = T_{B \Rightarrow C} \cdot A_B \cdot T_{C \Rightarrow B}$
 
 $$Av = \lambda v \Rightarrow (A-\lambda I)v = 0$$
 $A-\lambda I$ must be invertible, hence determinant of 0
-$det(A-\lambda I)$ is the characteristic polynomial of $A$
+$det(A-\lambda I) = 0 \Rightarrow \lambda^2 + a\lambda + b = 0$ is the characteristic polynomial of $A$

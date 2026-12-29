@@ -37,14 +37,19 @@ $$\text{Parametric representation: } S=P+H \text{ , where }P = \text{a particula
 
 Vectors independent iff $\forall a_i = 0$ is only solution to $\sum a_i v_i = 0$
 
-- N variables -> n pivotsl
+- N variables -> n pivots
 
-So finding dependence = finding non-zero solution, $\text{dependent}(V) \Leftrightarrow \neg \exists_{v \in V}$ that can be expressed by other components in V
+So finding dependence = finding non-zero solution for homo system, $\text{independent}(V) \Leftrightarrow \neg \exists_{v \in V}$ that can be expressed by other components in V
 Echelon form, n vars = n pivots -> independent
 
 Basis requirements: independent, and spanning (every vec in V can be expressed using these axes)
 
-Linear maps ($f(x) = cx$) preserves addition, multiplication, 0, and sign
+Linear maps ($f(x) = cx$) preserve:
+
+1. $f(0) = 0$
+2. $-f(v)=f(-v)$
+3. $f(v+v^\prime) = f(v) + f(v^\prime)$
+4. $f(av) = a \cdot f(v)$
 
 Prove linearity:
 
